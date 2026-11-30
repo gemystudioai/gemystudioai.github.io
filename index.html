@@ -321,12 +321,26 @@ section{padding:var(--s80) 0}
 }
 .work-card .ph img.loaded{opacity:1;transform:none}
 .work-card:hover .ph img.loaded{transform:scale(1.05)}
+.logo-card .ph{background:#fff}
+.logo-card .ph img{object-fit:contain;padding:var(--s12)}
 .work-card .meta{padding:var(--s16);display:flex;align-items:center;justify-content:space-between;gap:var(--s12)}
 .work-card .meta b{font-size:16px;font-weight:700}
 .work-card .meta span{
   font-size:12px;font-weight:600;color:var(--gold);
   border:1px solid var(--line);border-radius:var(--r-full);padding:var(--s2) var(--s12);white-space:nowrap;
 }
+
+/* ===== video cards ===== */
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s24)}
+.vid-card{background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--r-lg);overflow:hidden}
+.vid-card video{width:100%;aspect-ratio:16/10;object-fit:cover;background:#000;display:block}
+.vid-card .meta{padding:var(--s16);display:flex;flex-direction:column;gap:var(--s4)}
+.vid-card .meta b{font-size:15px;font-weight:700}
+.vid-card .meta span{font-size:12px;color:var(--gold)}
+.light .vid-card{background:#fff;border-color:rgba(20,18,28,.1)}
+.light .vid-card .meta span{color:#7c35e3}
+@media (max-width:900px){.vgrid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.vgrid{grid-template-columns:1fr}}
 
 /* ===== services (zigzag pairs) ===== */
 .svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s24);padding-bottom:var(--s32)}
@@ -547,7 +561,7 @@ const LINKS = {
   linkedin: 'https://www.linkedin.com/in/mohamed-gamal-688035452/',
   youtube: 'https://www.youtube.com/@mohamedgamal1381'
 };
-const CATS = {all:'كل الشغل', portraits:'بورتريهات رصاص', menus:'منيوهات وعروض', posters:'بوسترات وإنفوجرافيك', logos:'هويات وشعارات'};
+const CATS = {all:'كل الشغل', portraits:'بورتريهات رصاص', menus:'منيوهات وعروض', posters:'إعلانات وبوسترات', edu:'تصميمات تعليمية', pack:'تغليف وبراندينج', logos:'هويات وشعارات'};
 const WORKS = [
   {src:'assets/worldcup-collage.jpg', title:'منتخب مصر في كأس العالم', cat:'portraits', desc:'كولاج رسم بالرصاص لمنتخب مصر'},
   {src:'assets/portrait-salah.jpg',   title:'محمد صلاح', cat:'portraits', desc:'بورتريه رصاص بتفاصيل عالية'},
@@ -564,8 +578,47 @@ const WORKS = [
   {src:'assets/logo-spark.jpg',       title:'Spark Agency', cat:'logos', desc:'هوية ولوجو وكالة'},
   {src:'assets/logo-hamzaat.jpg',     title:'جمرات — مشويات', cat:'logos', desc:'لوجو مطعم مشويات'},
   {src:'assets/logo-seabounty.jpg',   title:'Sea Bounty', cat:'logos', desc:'لوجو fish market ومطعم أسماك'},
-  {src:'assets/logo-resala.jpg',      title:'سنتر الرسالة التعليمي', cat:'logos', desc:'هوية سنتر تعليمي'}
+  {src:'assets/logo-resala.jpg',      title:'سنتر الرسالة التعليمي', cat:'logos', desc:'هوية سنتر تعليمي'},
+  {src:'assets/w01.jpg', title:'الصعيدي — إعلان الباكيتات', cat:'pack', desc:'إعلان وتصميم باكيتات شيبسي'},
+  {src:'assets/w02.jpg', title:'الصعيدي — كل الباكيتات', cat:'pack', desc:'تصميم باكيتات بنكهات مختلفة'},
+  {src:'assets/w03.jpg', title:'الصعيدي — باكيت جبنة', cat:'pack', desc:'تصميم باكيت منتج'},
+  {src:'assets/w04.jpg', title:'الصعيدي — شطة وليمون', cat:'pack', desc:'تصميم باكيت منتج'},
+  {src:'assets/w07.jpg', title:'ذكرى 6 أكتوبر', cat:'edu', desc:'تصميم مناسبة وطنية'},
+  {src:'assets/w08.jpg', title:'رياضيات — أحمد ضيحي', cat:'edu', desc:'بوستر مدرس لسنتر تعليمي'},
+  {src:'assets/w09.jpg', title:'دراسات — محمد خليل', cat:'edu', desc:'بوستر مدرس لسنتر تعليمي'},
+  {src:'assets/w10.jpg', title:'دراسات اجتماعية — محمد خليل', cat:'edu', desc:'بوستر مدرس لسنتر تعليمي'},
+  {src:'assets/w13.jpg', title:'رياضيات — محمد عبدالله', cat:'edu', desc:'بوستر مدرس لسنتر تعليمي'},
+  {src:'assets/w15.jpg', title:'علوم — محمود جمال', cat:'edu', desc:'بوستر مدرس لسنتر تعليمي'},
+  {src:'assets/w33.jpg', title:'UAS Titan X — الإعلان الأساسي', cat:'posters', desc:'إعلان إطلاق هاتف'},
+  {src:'assets/w20.jpg', title:'UAS Titan X — حملة صور', cat:'posters', desc:'صور حملة إعلانية للهاتف'},
+  {src:'assets/w21.jpg', title:'UAS Titan X — حملة صور 2', cat:'posters', desc:'صور حملة إعلانية للهاتف'},
+  {src:'assets/w24.jpg', title:'UAS Titan X — حملة صور 3', cat:'posters', desc:'صور حملة إعلانية للهاتف'},
+  {src:'assets/w45.jpg', title:'شاورما بالنار', cat:'posters', desc:'إعلان سوشيال ميديا لمطعم'},
+  {src:'assets/w46.jpg', title:'برجر — طعم لا يقاوم', cat:'posters', desc:'إعلان سوشيال ميديا لمطعم'},
+  {src:'assets/w47.jpg', title:'مطعم سمك', cat:'posters', desc:'إعلان سوشيال ميديا لمطعم'},
+  {src:'assets/w48.jpg', title:'مشويات', cat:'posters', desc:'إعلان سوشيال ميديا لمطعم'},
+  {src:'assets/w35.jpg', title:'مدرب منتخب مصر', cat:'portraits', desc:'بورتريه رصاص'},
+  {src:'assets/w36.jpg', title:'بورتريهات في المكتب', cat:'portraits', desc:'مجموعة بورتريهات رصاص'},
+  {src:'assets/w41.jpg', title:'منيو ترياق', cat:'menus', desc:'منيو مشروبات'},
+  {src:'assets/w49.jpg', title:'Arabia Travel', cat:'logos', desc:'هوية لشركة سياحة'},
+  {src:'assets/w52.jpg', title:'فينيكس', cat:'logos', desc:'لوجو'},
+  {src:'assets/w53.jpg', title:'قبول QUBOOL', cat:'logos', desc:'لوجو'},
+  {src:'assets/w54.jpg', title:'Burger Restaurant', cat:'logos', desc:'لوجو مطعم برجر'},
+  {src:'assets/w55.jpg', title:'Olivance — زيت زيتون', cat:'logos', desc:'هوية زيت زيتون'},
+  {src:'assets/w56.jpg', title:'شاورما اللهب', cat:'logos', desc:'لوجو مطعم'},
+  {src:'assets/w58.jpg', title:'أكاديمية عراب', cat:'logos', desc:'لوجو أكاديمية'}
 ];
+const VIDEOS = [
+  {v:'assets/vid1.mp4', p:'assets/vid1.jpg', t:'إعلان تعريفي لمدرس — مشاهد واقعية بالـ AI'},
+  {v:'assets/vid2.mp4', p:'assets/vid2.jpg', t:'إعلانات منتجات بالذكاء الاصطناعي'},
+  {v:'assets/vid3.mp4', p:'assets/vid3.jpg', t:'إعلان توك توك وفندق'},
+  {v:'assets/vid4.mp4', p:'assets/vid4.jpg', t:'إعلان مصغر — البيضة المقلية'},
+  {v:'assets/vid5.mp4', p:'assets/vid5.jpg', t:'إعلان مصغر — مصنع الفراولة'}
+];
+function videoCard(x){
+  return '<article class="vid-card"><video controls preload="none" poster="'+x.p+'" src="'+x.v+'"></video>'
+    +'<div class="meta"><b>'+x.t+'</b><span>تصميم محمد جمال</span></div></article>';
+}
 const SERVICES = [
   {t:'تصميم جرافيك', d:'بوسترات وإعلانات وتصميمات سوشيال ميديا بجودة طباعة وتفاصيل مظبوطة.', ic:'M4 5h16v12H4z M4 15l5-5 4 4 3-3 4 4'},
   {t:'سوشيال ميديا وتسويق', d:'محتوى بصري ثابت الهوية يرفع التفاعل ويقربك من عملائك.', ic:'M7 8a5 5 0 1 1 10 0c0 5 2 6 2 6H5s2-1 2-6 M10 20a2 2 0 0 0 4 0'},
@@ -580,7 +633,7 @@ function icon(d){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentCol
 const WA_SVG = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.3 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 .9c.3.2.5.3.6.4 0 .1 0 .7-.2 1.6Z"/></svg>';
 
 function workCard(w){
-  return '<article class="work-card" data-src="'+w.src+'" data-cap="'+w.title+' — '+w.desc+'">'
+  return '<article class="work-card'+(w.cat==='logos'?' logo-card':'')+'" data-src="'+w.src+'" data-cap="'+w.title+' — '+w.desc+' — تصميم محمد جمال">'
     +'<div class="ph"><img loading="lazy" src="'+w.src+'" alt="'+w.title+'" onload="this.classList.add(\'loaded\')"></div>'
     +'<div class="meta"><b>'+w.title+'</b><span>'+CATS[w.cat]+'</span></div></article>';
 }
@@ -655,6 +708,8 @@ work(){
       ${Object.keys(CATS).map((k,i)=>'<button class="chip'+(i===0?' on':'')+'" data-f="'+k+'">'+CATS[k]+'</button>').join('')}
     </div>
     <div class="grid" id="workGrid"></div>
+    <div style="margin-top:var(--s96)">${secHead('فيديوهات','أعمال فيديو','إعلانات ومشاهد بالذكاء الاصطناعي — تصميم محمد جمال.')}
+    <div class="vgrid">${VIDEOS.map(videoCard).join('')}</div></div>
   </div></section>${ctaBand()}`;
 },
 services(){
