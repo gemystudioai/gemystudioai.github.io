@@ -524,6 +524,7 @@ html.still .tagline .tw.gold{color:var(--gold)}
 .yt button svg{width:28px;height:28px}
 .yt.soon{display:grid;place-items:center;cursor:default;background:linear-gradient(135deg,#2a1760,#7c35e3)}
 .yt.soon span{color:#fff;font-weight:700;font-size:1.15rem;padding:10px 20px;border:1px solid rgba(255,255,255,.4);border-radius:999px}
+.lesson-group{margin:var(--s48) 0 var(--s16);color:#1b1030;font-size:1.4rem;border-inline-start:4px solid #7c35e3;padding-inline-start:12px}.lesson-group:first-of-type{margin-top:0}
 .lingua-credit{text-align:center;margin-top:var(--s32);color:#5b5470;font-size:.9rem}
 body.no-wa .wa-float{display:none}
 </style>
@@ -643,8 +644,15 @@ const PLAY_SVG = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l
 // أضف كل حلقة بعد نشرها: yt = كود الفيديو على يوتيوب
 const LESSONS = [
   {n:1, lang:'إيطالي A1', t:'الحروف والنطق', yt:'zLfGC3ZF1vA', when:''},
-  {n:2, lang:'إيطالي A1', t:'التحيات', yt:'', when:'الخميس 3 ديسمبر — 7 م'}
+  {n:2, lang:'إيطالي A1', t:'التحيات', yt:'', when:'الخميس 3 ديسمبر — 7 م'},
+  {n:1, lang:'إنجليزي A1', t:'الحروف والأصوات', yt:'YSeCCj1KYMw', when:''},
+  {n:2, lang:'إنجليزي A1', t:'الحلقة التانية', yt:'', when:'الجمعة 4 ديسمبر — 7 م'},
+  {n:3, lang:'إنجليزي A1', t:'الحلقة التالتة', yt:'', when:'الأحد 6 ديسمبر — 7 م'}
 ];
+function lessonGroups(){
+  const langs=[]; LESSONS.forEach(l=>{if(langs.indexOf(l.lang)<0)langs.push(l.lang)});
+  return langs.map(g=>'<h3 class="lesson-group">'+g+'</h3><div class="vgrid">'+LESSONS.filter(l=>l.lang===g).map(lessonCard).join('')+'</div>').join('');
+}
 function lessonCard(l){
   const head = l.yt
     ? '<div class="yt" data-yt="'+l.yt+'"><img loading="lazy" src="https://i.ytimg.com/vi/'+l.yt+'/hqdefault.jpg" alt="'+l.t+'"><button aria-label="تشغيل">'+PLAY_SVG+'</button></div>'
@@ -765,7 +773,7 @@ lingua(){
   </div></section>
   <section class="light"><div class="wrap">
     ${secHead('الدروس','أحدث الحلقات', done? 'دوس على أي حلقة تشغلها هنا.' : 'أول حلقات الإيطالي المستوى A1 على وشك النزول.')}
-    <div class="vgrid">${LESSONS.map(lessonCard).join('')}</div>
+    ${lessonGroups()}
     <p class="lingua-credit">تصميم وإعداد: محمد جمال</p>
   </div></section>`;
 },
