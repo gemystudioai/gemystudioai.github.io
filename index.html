@@ -524,7 +524,7 @@ html.still .tagline .tw.gold{color:var(--gold)}
 .yt button svg{width:28px;height:28px}
 .yt.soon{display:grid;place-items:center;cursor:default;background:linear-gradient(135deg,#2a1760,#7c35e3)}
 .yt.soon span{color:#fff;font-weight:700;font-size:1.15rem;padding:10px 20px;border:1px solid rgba(255,255,255,.4);border-radius:999px}
-.lesson-group{margin:var(--s48) 0 var(--s16);color:#1b1030;font-size:1.4rem;border-inline-start:4px solid #7c35e3;padding-inline-start:12px}.lesson-group:first-of-type{margin-top:0}
+.lesson-group{margin:var(--s48) 0 var(--s16);color:#1b1030;font-size:1.4rem;border-inline-start:4px solid #7c35e3;padding-inline-start:12px}.lesson-group:first-of-type{margin-top:0}.lesson-pl{margin:0 0 var(--s16);font-size:14px;color:#1b1030}.lesson-pl a{color:#7c35e3;font-weight:700;border-bottom:1px solid rgba(124,53,227,.35);padding-bottom:2px}.lesson-pl a:hover{color:#1b1030}
 .vgrid.shorts{grid-template-columns:repeat(4,1fr)}
 .vgrid.two{grid-template-columns:repeat(2,1fr)}
 .vid-card.short .yt{aspect-ratio:9/16}
@@ -681,25 +681,34 @@ const CHANNEL = 'https://www.youtube.com/@GemyLingua';
 const PLAY_SVG = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
 // أضف كل حلقة بعد نشرها: yt = كود الفيديو على يوتيوب
 const LESSONS = [
-  {n:1, lang:'إيطالي A1', t:'الحروف والنطق', yt:'zLfGC3ZF1vA', when:''},
-  {n:2, lang:'إيطالي A1', t:'التحيات وتقديم نفسك', yt:'npzUe5_-Dm8', when:''},
-  {n:3, lang:'إيطالي A1', t:'الأرقام والأسئلة البسيطة', yt:'tL8Ygxuu8Ws', when:''},
-  {n:4, lang:'إيطالي A1', t:'العيلة والحاجات اللي حوالينا', yt:'zs_uD9qgA7Y', when:''},
-  {n:1, lang:'إنجليزي A1', t:'الحروف والأصوات', yt:'YSeCCj1KYMw', when:''},
-  {n:2, lang:'إنجليزي A1', t:'التحيات وتقديم نفسك', yt:'J-s_Q10sRIg', when:''},
-  {n:1, lang:'كلمات يومية', t:'أول 100 كلمة إيطالي — الأكل والشرب', yt:'2Vj0j0ddcC4', when:''},
-  {n:3, lang:'إنجليزي A1', t:'الأرقام والأسئلة البسيطة', yt:'6oYesVm3ay0', when:''},
-  {n:4, lang:'إنجليزي A1', t:'العيلة والحاجات اللي حوالينا', yt:'vRZM9HiUzLQ', when:''}
+  {n:1, lang:'إيطالي A1', t:'الحروف والنطق (A1)', yt:'zLfGC3ZF1vA', when:''},
+  {n:2, lang:'إيطالي A1', t:'التحيات وتقديم نفسك (A1)', yt:'npzUe5_-Dm8', when:''},
+  {n:3, lang:'إيطالي A1', t:'الأرقام والأسئلة البسيطة (A1)', yt:'tL8Ygxuu8Ws', when:''},
+  {n:4, lang:'إيطالي A1', t:'العيلة والحاجات اللي حوالينا (A1)', yt:'zs_uD9qgA7Y', when:''},
+  {n:1, lang:'إنجليزي A1', t:'الحروف والأصوات (A1)', yt:'YSeCCj1KYMw', when:''},
+  {n:2, lang:'إنجليزي A1', t:'التحيات وتقديم نفسك (A1)', yt:'J-s_Q10sRIg', when:''},
+  {n:3, lang:'إنجليزي A1', t:'الأرقام والأسئلة البسيطة (A1)', yt:'6oYesVm3ay0', when:''},
+  {n:4, lang:'إنجليزي A1', t:'العيلة والحاجات اللي حوالينا (A1)', yt:'vRZM9HiUzLQ', when:''},
+  {n:1, lang:'كلمات يومية', t:'أول 100 كلمة إيطالية (1): الأكل والشرب', lab:'أول 100 كلمة إيطالية (1): الأكل والشرب', yt:'2Vj0j0ddcC4', when:''}
 ];
-function lessonGroups(){
-  const langs=[]; LESSONS.forEach(l=>{if(langs.indexOf(l.lang)<0)langs.push(l.lang)});
-  return langs.map(g=>'<h3 class="lesson-group">'+g+'</h3><div class="vgrid">'+LESSONS.filter(l=>l.lang===g).map(lessonCard).join('')+'</div>').join('');
-}
+const LESSON_SECTIONS = [
+  {lang:'إيطالي A1', title:'إيطالي A1 للمبتدئين | Italiano A1', pl:'PLQK3tXJxY8iU'},
+  {lang:'إنجليزي A1', title:'إنجليزي A1 للمبتدئين | English A1', pl:'PLBkj1nz1qtLY'},
+  {lang:'كلمات يومية', title:'كلمات يومية | Parole quotidiane', pl:'PLFUg3XI-AsYs'}
+];
 function lessonCard(l){
   const head = l.yt
     ? '<div class="yt" data-yt="'+l.yt+'"><img loading="lazy" src="https://i.ytimg.com/vi/'+l.yt+'/hqdefault.jpg" alt="'+l.t+'"><button aria-label="تشغيل">'+PLAY_SVG+'</button></div>'
     : '<div class="yt soon"><span>'+(l.when||'قريبًا')+'</span></div>';
-  return '<article class="vid-card lesson">'+head+'<div class="meta"><b>الحلقة '+l.n+': '+l.t+'</b><span>'+l.lang+'</span></div></article>';
+  const lab = l.lab || ('الحلقة '+l.n+': '+l.t);
+  return '<article class="vid-card lesson">'+head+'<div class="meta"><b>'+lab+'</b><span>Gemy Lingua</span></div></article>';
+}
+function lessonGroups(){
+  return LESSON_SECTIONS.map(function(s){
+    const items = LESSONS.filter(function(l){return l.lang===s.lang}).sort(function(a,b){return a.n-b.n});
+    const pl = s.pl ? '<p class="lesson-pl"><a href="https://www.youtube.com/playlist?list='+s.pl+'" target="_blank" rel="noopener">البلاي ليست كاملة على يوتيوب ↗</a></p>' : '';
+    return '<h3 class="lesson-group">'+s.title+'</h3>'+pl+'<div class="vgrid">'+items.map(lessonCard).join('')+'</div>';
+  }).join('');
 }
 function videoCard(x){
   return '<article class="vid-card"><video controls preload="none" poster="'+x.p+'" src="'+x.v+'"></video>'
