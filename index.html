@@ -668,9 +668,13 @@ const YT = [
   {id:'EN0aNTnovF0', t:'4 تصميمات من شغل جيمي ستوديو AI', k:'short', d:'24 نوفمبر'}
 ];
 const YT_LONG = [
-  {id:'ynhYYAl6dGQ', t:'حكايات الغابة — الحلقة 1: الغريب على النت', d:'5 ديسمبر'},
   {id:'EPl2FEaCdM8', t:'براندك مش بيجيب عملاء؟', d:'27 نوفمبر'}
 ];
+const FOREST = [
+  {n:1, id:'ynhYYAl6dGQ', t:'الغريب على النت', d:'5 ديسمبر'},
+  {n:3, id:'Vh8-TXfUG58', t:'مش أنا', d:'17 ديسمبر'}
+];
+const FOREST_PL = 'PLC3QRm1-uY_o';
 function ytCard(x, short){
   const thumb = 'https://i.ytimg.com/vi/'+x.id+'/'+(short?'oar2':'maxresdefault')+'.jpg';
   return '<article class="vid-card yt-card'+(short?' short':'')+'">'
@@ -810,9 +814,12 @@ work(){
 },
 videos(){
   return `<section class="light" style="padding-top:calc(var(--s96) + var(--s32))"><div class="wrap">
-    ${secHead('فيديوهات','أعمال فيديو','إعلانات ومشاهد بالذكاء الاصطناعي وشورتس من قناتنا — تصميم محمد جمال.')}
+    ${secHead('فيديوهات','أعمال فيديو','إعلانات ومشاهد بالذكاء الاصطناعي، شورتس، وحكايات الغابة — تصميم محمد جمال.')}
     <h3 class="lesson-group">شورتس يوتيوب</h3>
     <div class="vgrid shorts">${YT.map(x=>ytCard(x,true)).join('')}</div>
+        <h3 class="lesson-group">حكايات الغابة</h3>
+    <p class="lesson-pl"><a href="https://www.youtube.com/playlist?list=${FOREST_PL}" target="_blank" rel="noopener">البلاي ليست كاملة على يوتيوب ↗</a></p>
+    <div class="vgrid two">${FOREST.slice().sort((x,y)=>x.n-y.n).map(f=>ytCard({id:f.id, t:'الحلقة '+f.n+': '+f.t, d:f.d}, false)).join('')}</div>
     <h3 class="lesson-group">فيديوهات يوتيوب</h3>
     <div class="vgrid two">${YT_LONG.map(x=>ytCard(x,false)).join('')}</div>
     <h3 class="lesson-group">إعلانات ومشاهد بالـ AI</h3>
